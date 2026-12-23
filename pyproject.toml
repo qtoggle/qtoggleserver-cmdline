@@ -10,6 +10,9 @@ readme = "README.md"
 license = {text = "Apache 2.0"}
 dependencies = []
 
+[project.entry-points."qtoggleserver.peripherals"]
+command-line = "qtoggleserver.cmdline:CommandLine"
+
 [dependency-groups]
 dev = [
     "pre-commit",

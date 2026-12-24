@@ -12,6 +12,20 @@ from .. import cmdline
 from .exceptions import CommandTimeout
 
 
+PORT_PROPERTIES = {
+    "id": {"type": "string", "display_name": "Port ID", "pattern": core_ports.ID_PATTERN, "required": True},
+    "type": {
+        "type": "string",
+        "display_name": "Type",
+        "choices": [
+            {"value": core_ports.TYPE_BOOLEAN, "display_name": "Boolean"},
+            {"value": core_ports.TYPE_NUMBER, "display_name": "Number"},
+        ],
+        "required": True,
+    },
+}
+
+
 class CommandLine(polled.PolledPeripheral):
     DISPLAY_NAME = "Command Line"
     DESCRIPTION = "Reads and writes ports by running system commands."
@@ -20,6 +34,56 @@ class CommandLine(polled.PolledPeripheral):
     DEFAULT_RETRY_POLL_INTERVAL = 5
     DEFAULT_TIMEOUT = 5
     POLL_AFTER_WRITE = True
+
+    PARAMS = {
+        "read_command": {
+            "display_name": "Read Command",
+            "description": "The command that gives the values. Without it, ports only show what was written to them.",
+            "group": "Commands",
+            "order": 10,
+        },
+        "output_regexp": {
+            "display_name": "Output Pattern",
+            "description": (
+                "A regular expression for the output of the read command. Its groups give the values of the ports, in "
+                "order. Without a pattern, the exit code gives the values."
+            ),
+            "group": "Commands",
+            "order": 20,
+        },
+        "write_command": {
+            "display_name": "Write Command",
+            "description": (
+                "The command that writes the values. It gets them in environment variables named after the ports. "
+                "Without it, ports are read-only."
+            ),
+            "group": "Commands",
+            "order": 30,
+        },
+        "timeout": {
+            "display_name": "Timeout",
+            "description": "How long a command may take.",
+            "unit": "seconds",
+            "min": 1,
+            "group": "Commands",
+            "order": 40,
+        },
+        "ports": {
+            "type": "list",
+            "display_name": "Ports",
+            "group": "Ports",
+            "order": 200,
+            "items": {"type": "object", "properties": PORT_PROPERTIES},
+        },
+        "port": {
+            "type": "object",
+            "display_name": "Single Port",
+            "description": "A shorter way to define only one port. It is not used if there is a list of ports.",
+            "group": "Ports",
+            "order": 210,
+            "properties": PORT_PROPERTIES,
+        },
+    }
 
     logger = logging.getLogger(cmdline.__name__)
 

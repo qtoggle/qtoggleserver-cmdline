@@ -13,6 +13,9 @@ from .exceptions import CommandTimeout
 
 
 class CommandLine(polled.PolledPeripheral):
+    DISPLAY_NAME = "Command Line"
+    DESCRIPTION = "Reads and writes ports by running system commands."
+
     DEFAULT_POLL_INTERVAL = 10
     DEFAULT_RETRY_POLL_INTERVAL = 5
     DEFAULT_TIMEOUT = 5
